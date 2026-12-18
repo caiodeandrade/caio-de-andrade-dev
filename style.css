@@ -537,8 +537,9 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
   padding: 22px;
   background: var(--surface);
 }
-.about__card-label { color: var(--faint); text-transform: none; }
-.about__stack { list-style: none; margin-top: 16px; display: grid; gap: 10px; text-transform: none; font-size: 13px; }
+.about__card-label { display: block; color: var(--faint); text-transform: none; }
+.about__stack + .about__card-label { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line); }
+.about__stack { list-style: none; margin-top: 12px; display: grid; gap: 10px; text-transform: none; font-size: 13px; }
 .about__stack li::before { content: "→ "; color: var(--accent); }
 
 .about__body {
