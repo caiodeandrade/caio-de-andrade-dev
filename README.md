@@ -1,12 +1,19 @@
 # caio-de-andrade-dev
 
-Landing page pessoal com visual moderno, animação Three.js e destaque para artigos do Medium.
+Landing page pessoal com grid de pontos interativo no hero, animações de scroll (GSAP + ScrollTrigger + Lenis) e destaque para artigos do Medium.
 
 ## Estrutura
-- `index.html`: layout do site com seções de hero, projetos, artigos e contato.
-- `style.css`: gradientes, sombras e grid responsivo que seguem a paleta escura atual.
-- `script.js`: orb animado, copiar e-mail e hydratização dos cards de Medium a partir de `data/medium.json`.
+- `index.html`: preloader (terminal), hero, sobre, marquee, artigos, trajetória e contato.
+- `style.css`: identidade visual (Inter Tight + Instrument Serif + JetBrains Mono, fundo off-white, acento laranja `#ff4f1f`) e layout responsivo.
+- `script.js`: preloader, grid de pontos em canvas, scroll suave, revelação de texto, marquee, menu, cursor, copiar e-mail e lista de artigos a partir de `data/medium.json`.
 - `data/medium.json`: snapshot manual do feed RSS (`https://medium.com/feed/@caio.ale.andrade`).
+
+## Rodar localmente
+O site usa `fetch` e módulos ES, então precisa de um servidor (abrir o arquivo direto não funciona):
+
+```bash
+npx serve .
+```
 
 ## Atualizar artigos do Medium
 1. Instale dependências do Python se necessário.

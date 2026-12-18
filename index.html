@@ -5,187 +5,265 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Caio Andrade · Mobile Engineer</title>
     <meta name="description" content="Caio Andrade — Mobile Engineer AI-Driven. Flutter specialist com atuação em apps de milhões de usuários no mercado financeiro." />
+    <meta name="theme-color" content="#0b0d12" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
+  <body class="is-loading">
+
+    <!-- PRELOADER -->
+    <div class="loader" data-loader aria-hidden="true">
+      <div class="loader__term">
+        <div class="loader__bar"><i></i><i></i><i></i><span>~/caio-andrade</span></div>
+        <div class="loader__log" data-loader-log></div>
+        <div class="loader__progress">
+          <span class="loader__track"><span class="loader__fill" data-loader-fill></span></span>
+          <span class="loader__pct" data-loader-pct>0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CURSOR -->
+    <div class="cursor" data-cursor aria-hidden="true"><span class="cursor__label" data-cursor-label></span></div>
+
+    <!-- ARTICLE PREVIEW (hover) -->
+    <div class="preview" data-preview aria-hidden="true"><div class="preview__img" data-preview-img></div></div>
 
     <!-- NAV -->
-    <nav class="nav">
-      <span class="nav__logo">CA</span>
-      <div class="nav__links">
-        <a href="#sobre">Sobre</a>
-        <a href="#artigos">Artigos</a>
-        <a href="#trajetoria">Trajetória</a>
-        <a href="#contato">Contato</a>
+    <header class="nav" data-nav>
+      <a class="brand" href="#top" aria-label="Início">
+        <span class="brand__tag">&lt;</span>caio<span class="brand__accent">.</span>andrade<span class="brand__tag">/&gt;</span>
+      </a>
+      <nav class="nav__links" aria-label="Seções">
+        <a href="#sobre"><sup>01</sup>Sobre</a>
+        <a href="#artigos"><sup>02</sup>Artigos</a>
+        <a href="#trajetoria"><sup>03</sup>Trajetória</a>
+        <a href="#contato"><sup>04</sup>Contato</a>
+      </nav>
+      <div class="nav__right">
+        <span class="nav__clock mono">SP · <time data-clock>--:--</time></span>
+        <button class="nav__menu mono" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+          <span data-menu-label>Menu</span>
+        </button>
       </div>
-    </nav>
+    </header>
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero__canvas-wrap" id="canvas-wrap"></div>
+    <!-- MENU (mobile) -->
+    <div class="menu" id="menu" data-menu aria-hidden="true">
+      <nav class="menu__links">
+        <a href="#sobre" data-menu-link><span class="menu__idx">01</span><span class="menu__txt">Sobre</span></a>
+        <a href="#artigos" data-menu-link><span class="menu__idx">02</span><span class="menu__txt">Artigos</span></a>
+        <a href="#trajetoria" data-menu-link><span class="menu__idx">03</span><span class="menu__txt">Trajetória</span></a>
+        <a href="#contato" data-menu-link><span class="menu__idx">04</span><span class="menu__txt">Contato</span></a>
+      </nav>
+      <div class="menu__foot">
+        <a href="https://github.com/caiodeandrade" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/caio-alexandre-de-andrade-06a408245/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="https://medium.com/@caio.ale.andrade" target="_blank" rel="noreferrer">Medium ↗</a>
+      </div>
+    </div>
 
-      <div class="hero__content">
-        <p class="hero__eyebrow">São Paulo, Brasil</p>
-        <div class="hero__title-wrap">
-          <h1 class="hero__title" id="typewriter-title">
-            <span class="typewriter-text"></span><span class="typewriter-cursor">|</span>
+    <main id="top">
+
+      <!-- HERO -->
+      <section class="hero" data-hero>
+        <canvas class="hero__grid" data-grid aria-hidden="true"></canvas>
+
+        <div class="hero__inner">
+          <p class="hero__status mono" data-hero-fade>
+            <span class="status-dot"></span>Disponível para conversas — São Paulo, BR
+          </p>
+
+          <h1 class="hero__title">
+            <span class="line"><span class="line__in" data-hero-line>Caio Andrade,</span></span>
+            <span class="line"><span class="line__in" data-hero-line>engenheiro mobile</span></span>
+            <span class="line"><span class="line__in" data-hero-line>que constrói com
+              <span class="rotator" data-rotator><span class="rotator__word is-active">Flutter</span><span class="rotator__word">IA</span><span class="rotator__word">Dart</span><span class="rotator__word">AI Agents</span></span></span></span>
           </h1>
+
+          <div class="hero__bottom">
+            <p class="hero__desc" data-hero-fade>
+              Flutter specialist com atuação em +10 apps e 5M de usuários.
+              Hoje na <em>XP Inc.</em> — mercado financeiro, farmácia &amp; esportes.
+            </p>
+
+            <ul class="hero__links" data-hero-fade>
+              <li><a href="https://github.com/caiodeandrade" target="_blank" rel="noreferrer" class="link-line">GitHub <span>↗</span></a></li>
+              <li><a href="https://www.linkedin.com/in/caio-alexandre-de-andrade-06a408245/" target="_blank" rel="noreferrer" class="link-line">LinkedIn <span>↗</span></a></li>
+              <li><a href="https://medium.com/@caio.ale.andrade" target="_blank" rel="noreferrer" class="link-line">Medium <span>↗</span></a></li>
+              <li><button type="button" class="btn-accent" data-copy-email="caioaleandrade@outlook.com" data-magnetic><span data-label>Copiar e-mail</span></button></li>
+            </ul>
+          </div>
         </div>
-        <p class="hero__sub">Mobile Engineer <span class="hero__dot">·</span> AI-Driven</p>
-        <p class="hero__desc">
-          Flutter specialist com atuação em +10 apps e 5M de usuários.<br/>
-          XP Inc. · Mercado financeiro, farmácia & esportes.
-        </p>
-        <div class="hero__actions">
-          <a href="https://github.com/caiodeandrade" target="_blank" rel="noreferrer" class="btn btn--ghost">GitHub</a>
-          <a href="https://www.linkedin.com/in/caio-alexandre-de-andrade-06a408245/" target="_blank" rel="noreferrer" class="btn btn--ghost">LinkedIn</a>
-          <a href="https://medium.com/@caio.ale.andrade" target="_blank" rel="noreferrer" class="btn btn--ghost">Medium</a>
-          <button class="btn btn--outline" type="button" data-copy-email="caioaleandrade@outlook.com">Copiar e-mail</button>
+
+        <a href="#sobre" class="hero__scroll mono" data-hero-fade aria-label="Rolar para Sobre">
+          <span>Role</span><span class="hero__scroll-line"></span>
+        </a>
+      </section>
+
+      <!-- SOBRE -->
+      <section class="section about" id="sobre">
+        <div class="container">
+          <div class="section__label"><span class="mono">01 / Sobre</span></div>
+
+          <h2 class="about__title" data-split-words>
+            Apps que <mark data-mark>milhões de pessoas</mark> usam, construídos com <mark data-mark>IA no centro</mark> do processo.
+          </h2>
+
+          <div class="about__grid">
+            <aside class="about__aside">
+              <div class="about__card" data-reveal>
+                <span class="mono about__card-label">// stack</span>
+                <ul class="about__stack mono">
+                  <li>Flutter · Dart</li>
+                  <li>BLoC · TDD</li>
+                  <li>REST · Real-time</li>
+                  <li>Design Systems</li>
+                  <li>AI Agents · OpenCode</li>
+                </ul>
+              </div>
+            </aside>
+            <div class="about__body">
+              <p class="about__text" data-reveal>
+                Engenheiro de Software Mobile especializado em Flutter, com atuação em mais de 10 aplicativos que somam 5 milhões de usuários ativos em setores como mercado financeiro, farmácia e esportes.
+              </p>
+              <p class="about__text" data-reveal>
+                Atualmente na <em>XP Inc.</em>, uma das maiores plataformas de investimentos do Brasil, contribuindo para produtos mobile de alto impacto e escala. Tenho experiência sólida em desenvolvimento ágil, arquitetura de aplicações híbridas e integração com APIs complexas e real time.
+              </p>
+              <p class="about__text" data-reveal>
+                Trabalho com um mindset AI-Driven: IA não é um recurso extra no meu processo, é camada fundamental — presente no planejamento, no código e na resolução de problemas.
+              </p>
+              <p class="about__text about__text--muted" data-reveal>
+                Inglês fluente (High School na University of Missouri-Columbia, EUA) e espanhol intermediário com experiência prática em times LATAM.
+              </p>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat" data-reveal>
+              <span class="stat__num"><span data-count-to="10">0</span><small>+</small></span>
+              <span class="stat__label mono">Apps entregues</span>
+            </div>
+            <div class="stat" data-reveal>
+              <span class="stat__num"><span data-count-to="5">0</span><small>M</small></span>
+              <span class="stat__label mono">Usuários ativos</span>
+            </div>
+            <div class="stat" data-reveal>
+              <span class="stat__num"><span data-count-to="3">0</span></span>
+              <span class="stat__label mono">Setores de atuação</span>
+            </div>
+            <div class="stat" data-reveal>
+              <span class="stat__num"><span data-count-to="3">0</span><small>+</small></span>
+              <span class="stat__label mono">Anos de experiência</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" data-marquee>
+          <div class="marquee__group">
+            <span>Flutter</span><i>/</i><span>Dart</span><i>/</i><span><em>AI Agents</em></span><i>/</i><span>BLoC</span><i>/</i><span>TDD</span><i>/</i><span><em>Real-time</em></span><i>/</i><span>Design Systems</span><i>/</i>
+          </div>
+          <div class="marquee__group">
+            <span>Flutter</span><i>/</i><span>Dart</span><i>/</i><span><em>AI Agents</em></span><i>/</i><span>BLoC</span><i>/</i><span>TDD</span><i>/</i><span><em>Real-time</em></span><i>/</i><span>Design Systems</span><i>/</i>
+          </div>
         </div>
       </div>
 
-      <div class="hero__scroll-hint">
-        <span>scroll</span>
-        <div class="hero__scroll-line"></div>
-      </div>
-    </section>
-
-    <!-- SOBRE -->
-    <section class="section" id="sobre">
-      <div class="container">
-        <div class="about">
-          <div class="about__label">
-            <span class="label-text">01 — Sobre</span>
+      <!-- ARTIGOS -->
+      <section class="section section--dark" id="artigos">
+        <div class="container">
+          <div class="section__head">
+            <div class="section__label"><span class="mono">02 / Artigos no Medium</span></div>
+            <h2 class="section__title" data-split-words>Escrevo sobre o que <em>construo</em>.</h2>
           </div>
-          <div class="about__body">
-            <p class="about__text">
-              Engenheiro de Software Mobile especializado em Flutter, com atuação em mais de 10 aplicativos que somam 5 milhões de usuários ativos em setores como mercado financeiro, farmácia e esportes.
-            </p>
-            <p class="about__text">
-              Atualmente na <em>XP Inc.</em>, uma das maiores plataformas de investimentos do Brasil, contribuindo para produtos mobile de alto impacto e escala. Tenho experiência sólida em desenvolvimento ágil, arquitetura de aplicações híbridas e integração com APIs complexas e real time.
-            </p>
-            <p class="about__text">
-              Trabalho com um mindset AI-Driven: IA não é um recurso extra no meu processo, é camada fundamental — presente no planejamento, no código e na resolução de problemas.
-            </p>
-            <p class="about__text about__text--muted">
-              Inglês fluente (High School na University of Missouri-Columbia, EUA) e espanhol intermediário com experiência prática em times LATAM.
-            </p>
+          <div class="articles" data-medium-list>
+            <div class="articles__loading mono">Carregando artigos…</div>
           </div>
+          <a href="https://medium.com/@caio.ale.andrade" target="_blank" rel="noreferrer" class="link-line link-line--big articles__all">Ver todos no Medium <span>→</span></a>
         </div>
+      </section>
 
-        <div class="stats">
-          <div class="stat">
-            <span class="stat__num">10+</span>
-            <span class="stat__label">Apps entregues</span>
+      <!-- TRAJETÓRIA -->
+      <section class="section" id="trajetoria">
+        <div class="container">
+          <div class="section__head">
+            <div class="section__label"><span class="mono">03 / Trajetória</span></div>
+            <h2 class="section__title" data-split-words>Do IoT ao <em>mercado financeiro</em>.</h2>
           </div>
-          <div class="stat">
-            <span class="stat__num">5M</span>
-            <span class="stat__label">Usuários ativos</span>
-          </div>
-          <div class="stat">
-            <span class="stat__num">3</span>
-            <span class="stat__label">Setores de atuação</span>
-          </div>
-          <div class="stat">
-            <span class="stat__num">3+</span>
-            <span class="stat__label">Anos de experiência</span>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ARTIGOS -->
-    <section class="section section--dark" id="artigos">
-      <div class="container">
-        <div class="section__header">
-          <span class="label-text">02 — Artigos no Medium</span>
-          <a href="https://medium.com/@caio.ale.andrade" target="_blank" rel="noreferrer" class="link-arrow">Ver todos →</a>
-        </div>
-        <div class="articles" data-medium-list>
-          <div class="articles__loading">Carregando artigos…</div>
-        </div>
-      </div>
-    </section>
+          <ol class="timeline" data-timeline>
+            <span class="timeline__progress" data-timeline-progress aria-hidden="true"></span>
 
-    <!-- TRAJETÓRIA -->
-    <section class="section" id="trajetoria">
-      <div class="container">
-        <div class="section__header">
-          <span class="label-text">03 — Trajetória</span>
-        </div>
-        <div class="timeline">
-          <div class="timeline__track">
-            <div class="timeline__line"></div>
-
-            <div class="timeline__item">
-              <div class="timeline__dot"></div>
-              <div class="timeline__card">
-                <span class="timeline__period">Ago – Nov 2023</span>
+            <li class="timeline__item" data-reveal>
+              <span class="timeline__period mono">Ago – Nov 2023</span>
+              <div class="timeline__main">
                 <h3 class="timeline__role">Estagiário de Desenvolvimento</h3>
                 <span class="timeline__company">MackLEAPS</span>
-                <p class="timeline__desc">Laboratório de software da Mackenzie. Atuei do IoT ao frontend — captura de dados meteorológicos via ESP32, backend Node.js, banco SQLite e dashboard web. Stack completa, do zero.</p>
               </div>
-            </div>
+              <p class="timeline__desc">Laboratório de software da Mackenzie. Atuei do IoT ao frontend — captura de dados meteorológicos via ESP32, backend Node.js, banco SQLite e dashboard web. Stack completa, do zero.</p>
+            </li>
 
-            <div class="timeline__item">
-              <div class="timeline__dot"></div>
-              <div class="timeline__card">
-                <span class="timeline__period">Nov 2023 – Ago 2024</span>
+            <li class="timeline__item" data-reveal>
+              <span class="timeline__period mono">Nov 2023 – Ago 2024</span>
+              <div class="timeline__main">
                 <h3 class="timeline__role">Estagiário Mobile</h3>
                 <span class="timeline__company">7COMm</span>
-                <p class="timeline__desc">Primeiro contato com Flutter em produção — apps de esporte e farmácia com milhares de usuários. TDD, BLoC, integrações REST e manutenção de features críticas.</p>
               </div>
-            </div>
+              <p class="timeline__desc">Primeiro contato com Flutter em produção — apps de esporte e farmácia com milhares de usuários. TDD, BLoC, integrações REST e manutenção de features críticas.</p>
+            </li>
 
-            <div class="timeline__item">
-              <div class="timeline__dot"></div>
-              <div class="timeline__card">
-                <span class="timeline__period">Ago 2024 – Jul 2025</span>
+            <li class="timeline__item" data-reveal>
+              <span class="timeline__period mono">Ago 2024 – Jul 2025</span>
+              <div class="timeline__main">
                 <h3 class="timeline__role">Desenvolvedor Mobile</h3>
                 <span class="timeline__company">7COMm</span>
-                <p class="timeline__desc">Promovido a consultor no app de farmácia. Otimizações de performance no SQLite (2s → 30ms), consolidação do design system e liderança técnica com stakeholders LATAM.</p>
               </div>
-            </div>
+              <p class="timeline__desc">Promovido a consultor no app de farmácia. Otimizações de performance no SQLite (2s → 30ms), consolidação do design system e liderança técnica com stakeholders LATAM.</p>
+            </li>
 
-            <div class="timeline__item timeline__item--current">
-              <div class="timeline__dot"></div>
-              <div class="timeline__card">
-                <span class="timeline__period">Jul 2025 – Presente</span>
+            <li class="timeline__item timeline__item--current" data-reveal>
+              <span class="timeline__period mono">Jul 2025 – Presente</span>
+              <div class="timeline__main">
                 <h3 class="timeline__role">Engenheiro de Software Mobile</h3>
-                <span class="timeline__company">XP Inc.</span>
-                <p class="timeline__desc">8 apps, milhões de usuários, fluxos críticos de investimento. Pioneiro na adoção de AI Agents com OpenCode na tribo — IA como camada do workflow, não como ferramenta opcional.</p>
-                <span class="timeline__badge">Atual</span>
+                <span class="timeline__company">XP Inc. <span class="badge"><span class="status-dot"></span>Atual</span></span>
               </div>
-            </div>
-
-          </div>
+              <p class="timeline__desc">8 apps, milhões de usuários, fluxos críticos de investimento. Pioneiro na adoção de AI Agents com OpenCode na tribo — IA como camada do workflow, não como ferramenta opcional.</p>
+            </li>
+          </ol>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- CONTATO -->
-    <section class="section section--dark" id="contato">
-      <div class="container">
-        <div class="contact">
-          <span class="label-text">04 — Contato</span>
-          <h2 class="contact__title">Vamos conversar<em>.</em></h2>
-          <p class="contact__sub">Disponível para networking, colaboração em projetos e mentorias.</p>
+      <!-- CONTATO -->
+      <section class="contact section--dark" id="contato">
+        <div class="container">
+          <div class="section__label"><span class="mono">04 / Contato</span></div>
+          <p class="contact__sub" data-reveal>Disponível para networking, colaboração em projetos e mentorias.</p>
+          <h2 class="contact__title" data-contact-title>Vamos conversar<em>.</em></h2>
           <div class="contact__actions">
-            <button class="btn btn--primary" type="button" data-copy-email="caioaleandrade@outlook.com">Copiar e-mail</button>
-            <a href="https://www.linkedin.com/in/caio-alexandre-de-andrade-06a408245/" target="_blank" rel="noreferrer" class="btn btn--ghost">LinkedIn</a>
+            <button class="contact__email" type="button" data-copy-email="caioaleandrade@outlook.com" data-magnetic data-cursor-text="Copiar">
+              <span class="contact__email-label mono" data-label>Copiar e-mail</span>
+              <span class="contact__email-addr">caioaleandrade@outlook.com</span>
+            </button>
+            <a href="https://www.linkedin.com/in/caio-alexandre-de-andrade-06a408245/" target="_blank" rel="noreferrer" class="link-line link-line--big">LinkedIn <span>↗</span></a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <footer class="footer">
-      <span>© 2026 Caio Andrade</span>
-      <span>Mobile Engineer · AI-Driven</span>
-    </footer>
+        <footer class="footer">
+          <span class="mono">© 2026 Caio Andrade</span>
+          <span class="mono">Mobile Engineer · AI-Driven</span>
+          <a href="#top" class="mono footer__top">Voltar ao topo ↑</a>
+        </footer>
+      </section>
+    </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
     <script type="module" src="script.js"></script>
   </body>
 </html>
