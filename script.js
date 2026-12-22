@@ -106,11 +106,13 @@ function initAnchors() {
 function runLoader() {
   return new Promise((resolve) => {
     const loader = document.querySelector("[data-loader]");
-    if (!loader || REDUCED || !HAS_GSAP) {
+    if (!loader || REDUCED || !HAS_GSAP || sessionStorage.getItem("loaded")) {
       loader?.remove();
       resolve();
       return;
     }
+
+    sessionStorage.setItem("loaded", "1");
 
     const log = loader.querySelector("[data-loader-log]");
     const fill = loader.querySelector("[data-loader-fill]");
@@ -119,10 +121,8 @@ function runLoader() {
 
     const lines = [
       ['<span class="cmd"><b>$</b> flutter run --release</span>', 0],
-      ["Resolving dependencies…", 0.35],
-      ["Compiling lib/main.dart…", 0.75],
-      ["Launching portfolio on Chrome…", 1.15],
-      ['<span class="ok">✓</span> Built in 1.6s — bem-vindo.', 1.6],
+      ["Compiling lib/main.dart…", 0.25],
+      ['<span class="ok">✓</span> Built — bem-vindo.', 0.55],
     ];
     lines.forEach(([html, at]) =>
       gsap.delayedCall(at, () => {
@@ -135,21 +135,21 @@ function runLoader() {
     gsap.timeline()
       .to(progress, {
         v: 1,
-        duration: 1.7,
+        duration: 0.7,
         ease: "power2.inOut",
         onUpdate: () => {
           fill.style.transform = `scaleX(${progress.v})`;
           pct.textContent = `${Math.round(progress.v * 100)}%`;
         },
       })
-      .to(term, { scale: 0.96, opacity: 0, duration: 0.45, ease: "power3.in" }, "+=0.25")
+      .to(term, { scale: 0.96, opacity: 0, duration: 0.25, ease: "power3.in" }, "+=0.1")
       .to(loader, {
         clipPath: "inset(0% 0% 100% 0%)",
-        duration: 0.9,
+        duration: 0.5,
         ease: "expo.inOut",
         onComplete: () => loader.remove(),
       }, "-=0.1")
-      .add(() => resolve(), "-=0.6"); // começa a intro do hero antes do loader sair por completo
+      .add(() => resolve(), "-=0.35"); // começa a intro do hero antes do loader sair por completo
   });
 }
 
@@ -455,122 +455,23 @@ function initCopyEmail() {
   });
 }
 
-// ── ARTIGOS DO MEDIUM ──────────────────────────────────────────────────────
+// ── ANALYTICS ──────────────────────────────────────────────────────────────
+// Só carrega com um ID preenchido e fora do ambiente local.
 
-function formatDate(str) {
-  if (!str) return "";
-  const d = new Date(str);
-  if (isNaN(d)) return "";
-  return d.toLocaleDateString("pt-BR", { month: "short", year: "numeric" }).replace(".", "");
-}
+const GA_ID = ""; // ID de métricas do GA4 (G-XXXXXXXXXX)
 
-function createArticleRow(article, i) {
-  const a = document.createElement("a");
-  a.className = "article-row";
-  a.href = article.url;
-  a.target = "_blank";
-  a.rel = "noreferrer";
-  a.dataset.cover = article.coverImage || "";
-  a.dataset.cursorText = "Ler";
+function initAnalytics() {
+  if (!GA_ID || ["localhost", "127.0.0.1"].includes(location.hostname)) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", GA_ID);
+  document.head.append(Object.assign(document.createElement("script"), { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${GA_ID}` }));
 
-  const idx = document.createElement("span");
-  idx.className = "article-row__idx mono";
-  idx.textContent = `(${String(i + 1).padStart(2, "0")})`;
-
-  const thumb = document.createElement("div");
-  thumb.className = "article-row__thumb";
-  if (article.coverImage) thumb.style.backgroundImage = `url('${article.coverImage}')`;
-
-  const title = document.createElement("h3");
-  title.className = "article-row__title";
-  title.textContent = article.title;
-  const excerpt = document.createElement("span");
-  excerpt.className = "article-row__excerpt";
-  excerpt.textContent = article.excerpt;
-  title.append(excerpt);
-
-  const date = document.createElement("span");
-  date.className = "article-row__date mono";
-  date.textContent = formatDate(article.publishedAt);
-
-  const arrow = document.createElement("span");
-  arrow.className = "article-row__arrow";
-  arrow.textContent = "→";
-
-  a.append(idx, thumb, title, date, arrow);
-  return a;
-}
-
-function initArticlePreview(root) {
-  const preview = document.querySelector("[data-preview]");
-  const img = document.querySelector("[data-preview-img]");
-  if (!preview || !FINE_POINTER || !HAS_GSAP) return;
-
-  const xTo = gsap.quickTo(preview, "x", { duration: 0.6, ease: "power3" });
-  const yTo = gsap.quickTo(preview, "y", { duration: 0.6, ease: "power3" });
-  const rTo = gsap.quickTo(preview, "rotation", { duration: 0.8, ease: "power3" });
-  let lastX = 0;
-
-  root.addEventListener("pointermove", (e) => {
-    xTo(e.clientX);
-    yTo(e.clientY);
-    rTo(gsap.utils.clamp(-10, 10, (e.clientX - lastX) * 0.6));
-    lastX = e.clientX;
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-copy-email]")) window.gtag("event", "contact_email");
+    else if (e.target.closest('a[href*="linkedin.com"]')) window.gtag("event", "contact_linkedin");
   });
-
-  let active = null;
-  const show = (row) => {
-    if (row === active) return;
-    active = row;
-    if (!row || !row.dataset.cover) {
-      gsap.to(preview, { scale: 0, duration: 0.5, ease: "expo.out", overwrite: "auto" });
-      return;
-    }
-    img.style.backgroundImage = `url('${row.dataset.cover}')`;
-    gsap.to(preview, { scale: 1, duration: 0.6, ease: "expo.out", overwrite: "auto" });
-  };
-
-  let px = -1;
-  let py = -1;
-  window.addEventListener("pointermove", (e) => {
-    px = e.clientX;
-    py = e.clientY;
-    show(e.target.closest?.(".article-row") || null);
-  });
-  // com scroll suave o conteúdo passa sob o mouse parado: reavalia o que está embaixo
-  const recheck = () => px >= 0 && show(document.elementFromPoint(px, py)?.closest(".article-row") || null);
-  if (lenis) lenis.on("scroll", recheck);
-  else window.addEventListener("scroll", recheck, { passive: true });
-}
-
-function initMedium() {
-  const root = document.querySelector("[data-medium-list]");
-  if (!root) return;
-
-  fetch("data/medium.json")
-    .then((r) => {
-      if (!r.ok) throw new Error();
-      return r.json();
-    })
-    .then((articles) => {
-      root.innerHTML = "";
-      articles.forEach((a, i) => root.appendChild(createArticleRow(a, i)));
-      initArticlePreview(root);
-      if (HAS_GSAP && !REDUCED) {
-        gsap.from(root.querySelectorAll(".article-row"), {
-          y: 60,
-          opacity: 0,
-          duration: 1.1,
-          stagger: 0.1,
-          ease: "expo.out",
-          scrollTrigger: { trigger: root, start: "top 85%" },
-        });
-        ScrollTrigger.refresh();
-      }
-    })
-    .catch(() => {
-      root.innerHTML = '<p class="articles__loading mono">Erro ao carregar artigos.</p>';
-    });
 }
 
 // ── GRID DE PONTOS DO HERO ─────────────────────────────────────────────────
@@ -725,7 +626,7 @@ initMenu();
 initCursor();
 initMagnetic();
 initCopyEmail();
-initMedium();
+initAnalytics();
 initMarquee();
 initScrollAnimations();
 
