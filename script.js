@@ -159,7 +159,6 @@ function heroIntro() {
   document.body.classList.remove("is-loading");
   lenis?.start();
   grid?.intro();
-  initRotator();
 
   if (!HAS_GSAP || REDUCED) return;
 
@@ -168,23 +167,6 @@ function heroIntro() {
     .from("[data-hero-fade]", { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, 0.3)
     .from(".hero__bottom", { borderTopColor: "rgba(241,239,233,0)", duration: 1.2 }, 0.5)
     .from(".nav > *", { y: -16, opacity: 0, duration: 1, stagger: 0.08 }, 0.3);
-}
-
-// Palavra que alterna no título do hero
-function initRotator() {
-  const root = document.querySelector("[data-rotator]");
-  if (!root || REDUCED) return;
-  const words = [...root.querySelectorAll(".rotator__word")];
-  let i = 0;
-  setInterval(() => {
-    const current = words[i];
-    i = (i + 1) % words.length;
-    current.classList.remove("is-active");
-    current.classList.add("is-leaving");
-    words[i].classList.remove("is-leaving");
-    words[i].classList.add("is-active");
-    setTimeout(() => current.classList.remove("is-leaving"), 700);
-  }, 2200);
 }
 
 // ── SCROLL ANIMATIONS ──────────────────────────────────────────────────────
